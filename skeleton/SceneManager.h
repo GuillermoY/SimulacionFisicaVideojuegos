@@ -43,11 +43,20 @@ public:
     // Reenvía eventos de teclado a la escena actual.
     void specialKeyUp(int key, const physx::PxTransform& cameraTransform);
 
+    // Reenvía eventos de mouse a la escena actual.
+    void handleMouseCallback(float x, float y);
+    void handleMouseHover(float x, float y);
+
     // Devuelve un puntero a la escena actual (no toma propiedad).
     [[nodiscard]] Scene* getCurrentScene() const { return m_currentScene.get(); }
 
     void render();
-
+    void addPhysicsScript(physx::PxPhysics* physics, physx::PxScene* scene, physx::PxFoundation* foundation, physx::PxCooking* cooking) {
+        _physics = physics;
+        _scene = scene;
+        _foundation = foundation;
+        _cooking = cooking;
+    }
 private:
     SceneManager() = default;
 
@@ -61,4 +70,9 @@ private:
 
     // Aplica el cambio pendiente (limpia la escena actual y crea la nueva).
     void applyPendingSceneChange();
+
+    physx::PxPhysics* _physics = nullptr;
+    physx::PxScene* _scene = nullptr;
+    physx::PxFoundation* _foundation = nullptr;
+    physx::PxCooking* _cooking = nullptr;
 };

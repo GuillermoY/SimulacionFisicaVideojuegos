@@ -50,6 +50,7 @@ PxDefaultErrorCallback	gErrorCallback;
 
 PxFoundation*			gFoundation = NULL;
 PxPhysics*				gPhysics	= NULL;
+PxCooking*				gCooking	= NULL;
 
 
 PxMaterial*				gMaterial	= NULL;
@@ -90,7 +91,8 @@ void initPhysics(bool interactive)
 	}
 	
 
-	gPhysics = PxCreatePhysics(PX_PHYSICS_VERSION, *gFoundation, PxTolerancesScale(),true,gPvd);
+	gPhysics = PxCreatePhysics(PX_PHYSICS_VERSION, *gFoundation, PxTolerancesScale(), true, gPvd);
+	gCooking = PxCreateCooking(PX_PHYSICS_VERSION, *gFoundation, PxTolerancesScale());
 
 	if (!gPhysics)
 	{
@@ -113,7 +115,7 @@ void initPhysics(bool interactive)
 	sceneDesc.simulationEventCallback = &gContactReportCallback;
 	gScene = gPhysics->createScene(sceneDesc);
 	// Registrar las prácticas/escenas del curso
-	SceneManager::instance().addPhysicsScript(gPhysics, gScene, gFoundation);
+	SceneManager::instance().addPhysicsScript(gPhysics, gScene, gFoundation, gCooking);
 
 	SceneManager::instance().registerScene<EmptyScene>("EscenaVacia");
 	SceneManager::instance().registerScene<P0S_Scene>("P0S_Scene");

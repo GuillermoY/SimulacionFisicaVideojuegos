@@ -290,6 +290,7 @@
     <ClCompile Include="P5S_Scene.cpp" />
     <ClCompile Include="Particle.cpp" />
     <ClCompile Include="ParticleSystem.cpp" />
+    <ClCompile Include="PhysicsFilters.h" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Practica5\EjerciciosCuaterniones.cpp" />
     <ClCompile Include="Practica5\EscenaJoints.cpp" />
@@ -306,6 +307,7 @@
     <ClCompile Include="Render\Render.cpp" />
     <ClCompile Include="Scene.cpp" />
     <ClCompile Include="SceneManager.cpp" />
+    <ClCompile Include="SpringPhysxFG.h" />
     <ClCompile Include="Texture.cpp" />
     <ClCompile Include="Vector3D.h" />
   </ItemGroup>
@@ -318,6 +320,7 @@
     <ClInclude Include="core.hpp" />
     <ClInclude Include="EmptyScene.h" />
     <ClInclude Include="ForceGenerator.h" />
+    <ClInclude Include="GameCollisionHandler.h" />
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="ImageTexture.h" />
     <ClInclude Include="LayoutGenerator.h" />
@@ -331,6 +334,7 @@
     <ClInclude Include="P5S_Scene.h" />
     <ClInclude Include="Particle.h" />
     <ClInclude Include="ParticleSystem.h" />
+    <ClInclude Include="People.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Practica5\EjerciciosCuaterniones.h" />
     <ClInclude Include="Practica5\EscenaJoints.h" />

@@ -6,8 +6,8 @@
 class BuoyancyForceGenerator : public ForceGenerator
 {
 public:
-	BuoyancyForceGenerator(float h, float V, float d, Particle* liquidPart) :
-		_height(h), _volume(V), _liquid_density(d), _liquid_particle(liquidPart)
+	BuoyancyForceGenerator(float h, float d, Particle* liquidPart) :
+		_height(h), _liquid_density(d), _liquid_particle(liquidPart)
 	{
 	};
 
@@ -25,18 +25,14 @@ public:
 		else
 			immersed = (h0 - h) / _height + 0.5;
 
-		f.y = _liquid_density * _volume * immersed * _gravity;
+		f.y = _liquid_density * p->getVolume() * immersed * _gravity;
 
 		p->applyForce(f);
 	}
 
-	float getVolume() { return _volume; };
-	void setVolume(float newVol) { _volume = newVol; };
-
 	virtual ~BuoyancyForceGenerator() { };
 protected:
 	float _height = 0;
-	float _volume = 0;
 	float _liquid_density = 0;
 	float _gravity = 9.8f;
 

@@ -11,6 +11,7 @@ public:
         bool render = true, int typeVel = 1);
     Particle(bool render = true);
     Particle(const Particle& other, bool render = false);
+
     ~Particle();
 
     void integrate(double t);
@@ -18,7 +19,9 @@ public:
     void changeDeletability(bool canDelete) { isDeletable = canDelete; };
 
     void defineLimits(Vector3 maxLimit, Vector3 minLimit) { minLimt = minLimit; maxLimt = maxLimit; }
-    
+
+    void setColor(Vector4 newCol) { renderItem->color = newCol; }
+
     //P3 
     void applyForce(Vector3D force);
     float getMass() { return mass; }
@@ -33,6 +36,9 @@ public:
 
     //P4
     void setTypeVel(int vel) { typeVel = vel; };
+    float getVolume() { return volume; }
+    void setVolume(float v) { volume = v; }
+
 private:
     // P1.1
     Vector3 vel;
@@ -43,6 +49,7 @@ private:
     Vector3D ac;  // vector aceleración
     double d; // vector damping
     // Para Verlet
+    bool startedPpos=false;
     Vector3D pPos;// previa posición
     int typeVel; // tipo de fórmula de la velocidad
 
@@ -66,5 +73,6 @@ private:
 
     Vector3D accAccel;
     void clearAccForce() { accAccel = { 0,0,0 }; };
+    float volume = 8.0f;
 
 };

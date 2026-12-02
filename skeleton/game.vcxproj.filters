@@ -21,18 +21,12 @@
     <ClCompile Include="Texture.cpp">
       <Filter>Render</Filter>
     </ClCompile>
-    <ClCompile Include="Player.cpp">
-      <Filter>Game</Filter>
-    </ClCompile>
     <ClCompile Include="LayoutGenerator.cpp">
       <Filter>Game</Filter>
     </ClCompile>
     <ClCompile Include="main.cpp" />
     <ClCompile Include="ImageTexture.cpp">
       <Filter>Render</Filter>
-    </ClCompile>
-    <ClCompile Include="Cars.h">
-      <Filter>Game</Filter>
     </ClCompile>
     <ClCompile Include="Practica5\EjerciciosCuaterniones.cpp">
       <Filter>Practica5</Filter>
@@ -94,6 +88,18 @@
     <ClCompile Include="PTest_Scene.cpp">
       <Filter>Game</Filter>
     </ClCompile>
+    <ClCompile Include="PhysicsFilters.h">
+      <Filter>Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Cars.h">
+      <Filter>Game\SceneObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="Player.cpp">
+      <Filter>Game\SceneObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="SpringPhysxFG.h">
+      <Filter>GeneradorFuerzas</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core.hpp" />
@@ -117,12 +123,6 @@
     <ClInclude Include="Texture.h">
       <Filter>Render</Filter>
     </ClInclude>
-    <ClInclude Include="Player.h">
-      <Filter>Game</Filter>
-    </ClInclude>
-    <ClInclude Include="GameObject.h">
-      <Filter>Game</Filter>
-    </ClInclude>
     <ClInclude Include="Render\stb_truetype.h">
       <Filter>Render</Filter>
     </ClInclude>
@@ -131,12 +131,6 @@
     </ClInclude>
     <ClInclude Include="ImageTexture.h">
       <Filter>Render</Filter>
-    </ClInclude>
-    <ClInclude Include="Coins.h">
-      <Filter>Game</Filter>
-    </ClInclude>
-    <ClInclude Include="Tile.h">
-      <Filter>Game</Filter>
     </ClInclude>
     <ClInclude Include="stb_image.h">
       <Filter>Render</Filter>
@@ -222,6 +216,24 @@
     <ClInclude Include="PTest_Scene.h">
       <Filter>Game</Filter>
     </ClInclude>
+    <ClInclude Include="GameCollisionHandler.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Coins.h">
+      <Filter>Game\SceneObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObject.h">
+      <Filter>Game\SceneObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Player.h">
+      <Filter>Game\SceneObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Tile.h">
+      <Filter>Game\SceneObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="People.h">
+      <Filter>Game\SceneObjects</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Game">
@@ -241,6 +253,9 @@
     </Filter>
     <Filter Include="Render">
       <UniqueIdentifier>{d04b4f9f-5a69-465e-8070-25c6d0bcd3c2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\SceneObjects">
+      <UniqueIdentifier>{1e3869a6-1df5-4f9b-a050-14f736d6d466}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

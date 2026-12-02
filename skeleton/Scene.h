@@ -37,6 +37,10 @@ public:
     virtual void keyUp(unsigned char key, const physx::PxTransform& cameraTransform) {}
     virtual void specialKeyUp(int key, const physx::PxTransform& cameraTransform) {}
 
+    virtual void handleMouseCallback(float x, float y) {};
+    virtual void handleMouseHover(float x, float y) {};
+    virtual void addPhysics(physx::PxPhysics* physics, physx::PxScene* scene, physx::PxCooking* cooking, physx::PxFoundation* foundation) {};
+
     // Devuelve el nombre identificador de la escena.
     [[nodiscard]] const std::string& getName() const { return m_name; }
 

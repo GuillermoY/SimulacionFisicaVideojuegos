@@ -141,9 +141,12 @@ void ParticleSystem::updatePart(float t)
 
 ParticleSystem::~ParticleSystem()
 {
-	for (Particle* p : particles)
+	if (gestionaPart)
 	{
-		delete p;
+		for (Particle* p : particles)
+		{
+			delete p;
+		}
 	}
 	particles.clear();
 	delete pModelo;

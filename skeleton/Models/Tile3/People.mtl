@@ -1,0 +1,22 @@
+# Blender 5.3.0 MTL File: 'Untitled.blend'
+# www.blender.org
+
+newmtl Material
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd C:/Users/isaac/Documents/Curso3/0_Practicas/6_SIM/SimulacionFisicaVideojuegos/skeleton/Models/Textures/texture.png
+
+newmtl cara
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+illum 2
+map_Kd C:/Users/isaac/Proyectos/Zombi_Populi/sew workshop_free/sew workshop_free/face normal.png
+map_d C:/Users/isaac/Proyectos/Zombi_Populi/sew workshop_free/sew workshop_free/face normal.png

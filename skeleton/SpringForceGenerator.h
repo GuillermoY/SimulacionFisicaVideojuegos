@@ -8,13 +8,15 @@ using namespace std;
 class SpringForceGenerator : public ForceGenerator
 {
 public:
-	SpringForceGenerator(double k, double resting_length, Particle* other)
-		: _k(k), _resting_length(resting_length), _other(other) {
+	SpringForceGenerator(double k, double r, double resting_length, Particle* other)
+		: _k(k), _r(r), _resting_length(resting_length), _other(other) {
 		_updates = true;
 	};
 
 	virtual ~SpringForceGenerator() {};
 
+	inline void setR(double R) { _r = R; }
+	inline double getR() { return _r; }
 	inline void setK(double K) { _k = K; }
 	inline double getK() { return _k; }
 
@@ -28,10 +30,15 @@ public:
 
 		force = relative_pos_vector * delta_x * _k;
 
-		particle->applyForce(force);
+		//Fuerza con rozamiento aplicado
+		Vector3 sumVel = particle->getVel() - _other->getVel();
+		Vector3 forceRoz = -_r * sumVel;
+
+		particle->applyForce(force + forceRoz);
 	}
 protected:
 	double _k; // Elastic Coeff.
+	double _r; // Coef Rozamiento.
 	double _resting_length;
 	Particle* _other;
 };

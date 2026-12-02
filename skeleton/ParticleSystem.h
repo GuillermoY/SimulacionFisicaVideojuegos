@@ -69,7 +69,7 @@ public:
 	};
 	void defineLimits(Vector3 maxLimit, Vector3 minLimit) { maxLimt = maxLimit; minLimt = minLimit; }
 
-
+	void setGestionaPart(bool gestion) { gestionaPart = gestion; };
 private:
 	float velMax;
 	float velMin;
@@ -112,4 +112,6 @@ private:
 
 	//P4
 	bool genParticles = true;
+
+	bool gestionaPart = true;
 };

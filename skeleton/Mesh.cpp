@@ -3,6 +3,7 @@
 
 #include <GL/freeglut.h>
 #include <iostream>
+#include <algorithm>
 
 Mesh::Mesh(
     std::string m_codeName,
@@ -15,12 +16,58 @@ Mesh::Mesh(
     m_vertices(vertices),
     m_indices(indices),
     m_texture(texture),
-    m_color(color)
+    m_color(color),
+    m_groupTransform(physx::PxTransform(physx::PxIdentity))
 {
+    if (!m_vertices.empty())
+    {
+        physx::PxVec3 min = m_vertices[0].Position;
+        physx::PxVec3 max = m_vertices[0].Position;
+
+        for (const Vertex& vertex : m_vertices)
+        {
+            min.x = std::min(min.x, vertex.Position.x);
+            min.y = std::min(min.y, vertex.Position.y);
+            min.z = std::min(min.z, vertex.Position.z);
+
+            max.x = std::max(max.x, vertex.Position.x);
+            max.y = std::max(max.y, vertex.Position.y);
+            max.z = std::max(max.z, vertex.Position.z);
+        }
+
+        m_pivot = (min + max) * 0.5f;
+    }
+
+
 }
 
 void Mesh::Draw() const
 {
+    glPushMatrix();
+
+    // Trasladar al pivote original
+    glTranslatef(
+        m_pivot.x + m_groupTransform.p.x,
+        m_pivot.y + m_groupTransform.p.y,
+        m_pivot.z + m_groupTransform.p.z
+    );
+
+    // Rotar alrededor del pivote
+    physx::PxMat44 rotation(
+        physx::PxTransform(
+            physx::PxVec3(0),
+            m_groupTransform.q
+        )
+    );
+
+    glMultMatrixf(rotation.front());
+
+    // Volver al origen de la geometría
+    glTranslatef(
+        -m_pivot.x,
+        -m_pivot.y,
+        -m_pivot.z
+    );
 
     GLfloat diffuse[] = {
         m_color.x,
@@ -100,6 +147,7 @@ void Mesh::Draw() const
     }
 
     glEnd();
+    glPopMatrix();
 
     if (m_texture)
     {

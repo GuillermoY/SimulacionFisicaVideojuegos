@@ -33,6 +33,9 @@
 
 #define STB_TRUETYPE_IMPLEMENTATION
 #include "stb_truetype.h"
+//#define STB_IMAGE_IMPLEMENTATION
+#include "stb_image.h"
+
 #include <vector>
 #include "../Vector3D.h"
 
@@ -495,6 +498,7 @@ void drawCustomText(const std::string& text, float x, float y, Vector3D RGB)
 	glEnable(GL_DEPTH_TEST);
 	glEnable(GL_LIGHTING);
 }
+
 bool initCustomFont(const char* fontPath, float fontSize)
 {
 	FILE* fontFile = fopen(fontPath, "rb");
@@ -522,6 +526,107 @@ bool initCustomFont(const char* fontPath, float fontSize)
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 
 	return true;
+}
+
+void drawImage(GLuint texture, float x, float y, float width, float height)
+{
+	glDisable(GL_LIGHTING);
+	glDisable(GL_DEPTH_TEST);
+
+	glEnable(GL_TEXTURE_2D);
+	glBindTexture(GL_TEXTURE_2D, texture);
+
+	glEnable(GL_BLEND);
+	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+	glMatrixMode(GL_PROJECTION);
+	glPushMatrix();
+	glLoadIdentity();
+
+	int winWidth = glutGet(GLUT_WINDOW_WIDTH);
+	int winHeight = glutGet(GLUT_WINDOW_HEIGHT);
+
+	glOrtho(0, winWidth, winHeight, 0, -1, 1);
+
+	glMatrixMode(GL_MODELVIEW);
+	glPushMatrix();
+	glLoadIdentity();
+
+	glColor4f(1, 1, 1, 1);
+
+	glBegin(GL_QUADS);
+
+	glTexCoord2f(0, 0);
+	glVertex2f(x, y);
+
+	glTexCoord2f(1, 0);
+	glVertex2f(x + width, y);
+
+	glTexCoord2f(1, 1);
+	glVertex2f(x + width, y + height);
+
+	glTexCoord2f(0, 1);
+	glVertex2f(x, y + height);
+
+	glEnd();
+
+	glPopMatrix();
+
+	glMatrixMode(GL_PROJECTION);
+	glPopMatrix();
+
+	glMatrixMode(GL_MODELVIEW);
+
+	glDisable(GL_TEXTURE_2D);
+	glDisable(GL_BLEND);
+
+	glEnable(GL_DEPTH_TEST);
+	glEnable(GL_LIGHTING);
+}
+
+GLuint loadTexture(const char* path)
+{
+	int width, height, channels;
+
+	unsigned char* data = stbi_load(
+		path,
+		&width,
+		&height,
+		&channels,
+		4
+	);
+
+	if (!data)
+	{
+		std::cout << "Error cargando imagen: " << path << std::endl;
+		return 0;
+	}
+
+	GLuint texture;
+
+	glGenTextures(1, &texture);
+	glBindTexture(GL_TEXTURE_2D, texture);
+
+	glTexImage2D(
+		GL_TEXTURE_2D,
+		0,
+		GL_RGBA,
+		width,
+		height,
+		0,
+		GL_RGBA,
+		GL_UNSIGNED_BYTE,
+		data
+	);
+
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+	glBindTexture(GL_TEXTURE_2D, 0);
+
+	stbi_image_free(data);
+
+	return texture;
 }
 
 

@@ -36,8 +36,8 @@
         p1->changeDeletability(false);
         p2->changeDeletability(false);
 
-        springForce1 = new SpringForceGenerator(1, 10, p2);
-        springForce2 = new SpringForceGenerator(1, 10, p1);
+        springForce1 = new SpringForceGenerator(1, 10, 5, p2);
+        springForce2 = new SpringForceGenerator(1, 10, 5, p1);
 
         sistemas[0]->addParticle(p1);
         sistemas[0]->addParticle(p2);
@@ -65,7 +65,7 @@
         p3->setColor({ 0, 1 ,0,1 });
 
         p3->changeDeletability(false);
-        AnchoredSpringFG* f3 = new AnchoredSpringFG(1, 10, { 10.0, 20.0, 0.0 });
+        AnchoredSpringFG* f3 = new AnchoredSpringFG(1, 10, 4, { 10.0, 20.0, 0.0 });
         sistemas[1]->addGeneratorType(f3);
         sistemas[1]->addGeneratorType(generadores[0]);
 
@@ -105,10 +105,6 @@
     }
 
     void P4S_Scene::keyPress(unsigned char key, const physx::PxTransform& camera) {
-        if (key == 'r' || key == 'R') {
-            m_transform.p = physx::PxVec3(0.0f, 10.0f, 0.0f); // Reset
-        }
-
         //P4
         if (key == 'p' && !windTimeStarted)
         {
@@ -156,6 +152,31 @@
 
                 if (spring && spring->getK() > 15)
                     spring->setK(spring->getK() - 15);
+            }
+        }
+
+        if (key == 'R')
+        {
+            cout << "mas r" << "\n";
+            for (ForceGenerator* f : generadores)
+            {
+                SpringForceGenerator* spring =
+                    dynamic_cast<SpringForceGenerator*>(f);
+
+                if (spring)
+                    spring->setR(spring->getR() + 0.1);
+            }
+        }
+        else if (key == 'r')
+        {
+            cout << "menos r" << "\n";
+            for (ForceGenerator* f : generadores)
+            {
+                SpringForceGenerator* spring =
+                    dynamic_cast<SpringForceGenerator*>(f);
+
+                if (spring && spring->getR() > 0)
+                    spring->setR(spring->getR() - 0.1);
             }
         }
     }

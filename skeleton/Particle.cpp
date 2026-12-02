@@ -26,7 +26,7 @@ Particle::Particle(Vector3D Pos, Vector3D Vel, float masa, Vector3D accel,
 
 Particle::Particle(const Particle& p, bool render) :
     vel(p.vel), typeVel(p.typeVel),
-    pose(p.pose), pPos(p.pPos),
+    pose(p.pose),
     ac(p.ac),
     mass(p.mass), inv_mass(p.inv_mass),
     geo(p.geo),
@@ -46,7 +46,7 @@ Particle::Particle(const Particle& p, bool render) :
 
 Particle::Particle(bool render) : 
 vel(0.0f), typeVel(1), 
-pose(physx::PxTransform({0,0,0})), pPos(Vector3D()),
+pose(physx::PxTransform({0,0,0})),
 ac(Vector3D()),
 mass(1.0f),
 geo(physx::PxSphereGeometry(2.0f)){
@@ -75,16 +75,25 @@ void Particle::integrate(double t)
 
         pose.p += oldVel * t;
         vel += (ac + accAccel) * t;
+        vel *= pow(d, t);
         //ac = vel * t;
     }
     else if (typeVel == 1) // Parte 1.02 y 1.03: Euler semi-implícito
     {
         vel = (vel + (ac + accAccel) * t);// *pow(d, t);
+        vel *= pow(d, t);
         pose.p += vel * t;
     }
     else if (typeVel == 2)    // Parte 1.04: Verlet
     {
         Vector3 posActual = pose.p;
+        
+        if (!startedPpos)
+        {
+            pPos = posActual - vel * t + (ac + accAccel) * (0.5f * t * t);
+
+            startedPpos = true;
+        }
         Vector3 posNueva = posActual * 2.0f - pPos + (ac + accAccel) * t * t;
 
         vel = (posNueva - pPos) / (2.0f * t);

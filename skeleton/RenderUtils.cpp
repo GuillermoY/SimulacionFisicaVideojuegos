@@ -60,6 +60,11 @@ void motionCallback(int x, int y)
 	sCamera->handleMotion(x, y);
 }
 
+void passiveMotionCallback(int x, int y)
+{
+	SceneManager::instance().handleMouseHover(x, y);
+}
+
 void keyboardCallback(unsigned char key, int x, int y)
 {
     if (key == 27)
@@ -100,6 +105,11 @@ void specialKeyboardUpCallback(int key, int x, int y)
 void mouseCallback(int button, int state, int x, int y)
 {
 	sCamera->handleMouse(button, state, x, y);
+
+	if (button == GLUT_LEFT_BUTTON && state == GLUT_DOWN)
+	{
+		SceneManager::instance().handleMouseCallback(x, y);
+	}
 }
 
 void idleCallback()
@@ -237,6 +247,7 @@ void renderLoop()
 	glutSpecialFunc(specialKeyboardCallback);
 	glutSpecialUpFunc(specialKeyboardUpCallback);
 	glutMouseFunc(mouseCallback);
+	glutPassiveMotionFunc(passiveMotionCallback);
 	glutMotionFunc(motionCallback);
 	motionCallback(0,0);
 

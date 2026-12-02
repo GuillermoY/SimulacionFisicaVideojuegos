@@ -27,9 +27,6 @@ public:
     void cleanup() override;
 
 private:
-
-    //P1.2 Opcional
-    physx::PxTransform m_transform;
     // P2
     physx::PxTransform m_transformPart;
     vector<Particle*> particulas;

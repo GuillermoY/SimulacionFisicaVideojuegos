@@ -14,7 +14,7 @@ void P5S_Scene::init() {
     //m_renderItemAgua = new RenderItem(shapeSuelo, &m_transformAgua, Vector4(0.7f, 0.7f, 1.0f, 0.1f));
 
 
-// Sistema visual del agua
+    // Sistema visual del agua
     sistemas.push_back(
         new ParticleSystem(
             0, 0,
@@ -64,8 +64,6 @@ void P5S_Scene::init() {
     generadores.push_back(gravityFloat);
 
     // Cubo de flotación
-    // Geometría: semiextensiones 2, altura total 4.
-    // Volumen: 4 * 4 * 4 = 64.
     floatingObject = new Particle(
         { 0,3,0 },
         { 0,0,0 },
@@ -80,7 +78,6 @@ void P5S_Scene::init() {
     // Generador de empuje
     buoyancyForce = new BuoyancyForceGenerator(
         4.0,     // Altura del agua
-        64.0f,    // Volumen del objeto
         1000.0f,  // Densidad del agua
         water
     );
@@ -106,17 +103,17 @@ void P5S_Scene::keyPress(unsigned char key, const physx::PxTransform& camera) {
     // volumen
     if (key == 'v')
     {
-        buoyancyForce->setVolume(buoyancyForce->getVolume() + 5.0);
+        floatingObject->setVolume(floatingObject->getVolume() + 5.0);
 
-        cout << "Volumen: " << buoyancyForce->getVolume() << "\n";
+        cout << "Volumen: " << floatingObject->getVolume() << "\n";
     }
 
     if (key == 'V')
     {
-        buoyancyForce->setVolume(max(0.1, buoyancyForce->getVolume() - 5.0)
+        floatingObject->setVolume(max(0.1, floatingObject->getVolume() - 5.0)
         );
 
-        cout << "Volumen: " << buoyancyForce->getVolume() << "\n";
+        cout << "Volumen: " << floatingObject->getVolume() << "\n";
     }
     if (key == 'm')
     {

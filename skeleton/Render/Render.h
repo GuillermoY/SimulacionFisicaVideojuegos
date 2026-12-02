@@ -65,6 +65,10 @@ void drawText(const std::string& text, int x, int y, void* font = GLUT_BITMAP_8_
 
 bool initCustomFont(const char* ttfFilePath, float fontSize);
 void drawCustomText(const std::string& text, float x, float y, Vector3D RGB = {1.0f,1.0f,1.0f});
+
+void drawImage(GLuint texture, float x, float y, float width, float height);
+GLuint loadTexture(const char* path);
+
 }
 
 #define MAX_NUM_ACTOR_SHAPES 128

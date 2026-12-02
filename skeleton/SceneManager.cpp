@@ -6,6 +6,10 @@
 #include "P4S_Scene.h"
 #include "P5S_Scene.h"
 #include "PTest_Scene.h"
+
+#include "Practica5/EscenaSolidosRigidos.h"
+#include "Practica5/EjerciciosCuaterniones.h"
+
 #include <iostream>
 
 // Solicita el cambio de escena. Si el nombre no está registrado, se escribe
@@ -32,6 +36,7 @@ void SceneManager::applyPendingSceneChange() {
 
     m_currentScene = m_factories[m_pendingSceneName]();
     if (m_currentScene) {
+        m_currentScene->addPhysics(_physics, _scene, _cooking, _foundation);
         m_currentScene->init();
         std::cout << "[SceneManager] Escena cargada: " << m_pendingSceneName << "\n";
     }
@@ -107,6 +112,20 @@ void SceneManager::keyUp(unsigned char key, const physx::PxTransform& cameraTran
     // Si no es una tecla de navegación global, se la pasamos a la escena activa
     if (m_currentScene != nullptr) {
         m_currentScene->keyUp(key, cameraTransform);
+    }
+}
+
+void SceneManager::handleMouseCallback(float x, float y) {
+    // Si no es una tecla de navegación global, se la pasamos a la escena activa
+    if (m_currentScene != nullptr) {
+        m_currentScene->handleMouseCallback(x, y);
+    }
+}
+
+void SceneManager::handleMouseHover(float x, float y) {
+    // Si no es una tecla de navegación global, se la pasamos a la escena activa
+    if (m_currentScene != nullptr) {
+        m_currentScene->handleMouseHover(x, y);
     }
 }
 
